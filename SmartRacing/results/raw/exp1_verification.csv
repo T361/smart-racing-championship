@@ -1,0 +1,22 @@
+graph,V,E,bfs_min_edges_ok,components_ok,cycle_ok
+sparse E~2V,100,197,True,True,True
+sparse E~2V,500,998,True,True,True
+sparse E~2V,1000,1999,True,True,True
+sparse E~2V,5000,9999,True,True,True
+sparse E~2V,10000,19999,True,True,True
+sparse E~2V,50000,99997,True,True,True
+dense E~10V,100,989,True,True,True
+dense E~10V,500,4991,True,True,True
+dense E~10V,1000,9991,True,True,True
+dense E~10V,5000,49991,True,True,True
+dense E~10V,10000,99990,True,True,True
+dense E~10V,50000,499984,True,True,True
+E~V log2 V,100,655,True,True,True
+E~V log2 V,500,4473,True,True,True
+E~V log2 V,1000,9956,True,True,True
+E~V log2 V,5000,61426,True,True,True
+E~V log2 V,10000,132859,True,True,True
+E~V log2 V,50000,780459,True,True,True
+circuit,28,37,True,True,True
+circuit,28,35,True,True,True
+circuit,45,79,True,True,True

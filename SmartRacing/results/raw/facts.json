@@ -1,0 +1,94 @@
+{
+ "exp1": {
+  "slope_BFS_sparse E~2V": 1.1667822728955204,
+  "slope_BFS_dense E~10V": 1.2463747744159956,
+  "slope_BFS_E~V log2 V": 1.237278968478346,
+  "slope_DFS_sparse E~2V": 1.1192725710124811,
+  "slope_DFS_dense E~10V": 1.2252365601607014,
+  "slope_DFS_E~V log2 V": 1.2115450732403479,
+  "all_verified": true
+ },
+ "exp2": {
+  "fewer": 384,
+  "equal": 16,
+  "more": 0,
+  "trials": 400,
+  "observer_overhead_ratio": 3.55313751378206,
+  "guard_overhead_percent": {
+   "Dijkstra": 9.696000867390687,
+   "BFS (full)": -3.080467165240075
+  },
+  "grid_dijkstra": 900,
+  "grid_astar": 900,
+  "costs_equal_everywhere": true
+ },
+ "exp3": {
+  "example": {
+   "greedy": 30,
+   "dp": 48
+  },
+  "exhaustive_checked": 400,
+  "freq": [
+   {
+    "m": 5,
+    "B": 100,
+    "trials": 1000,
+    "greedy_strictly_worse": 0,
+    "freq": 0.0,
+    "mean_gap_when_worse": 0.0
+   },
+   {
+    "m": 10,
+    "B": 100,
+    "trials": 1000,
+    "greedy_strictly_worse": 235,
+    "freq": 0.235,
+    "mean_gap_when_worse": 0.027307626699496552
+   },
+   {
+    "m": 20,
+    "B": 100,
+    "trials": 1000,
+    "greedy_strictly_worse": 520,
+    "freq": 0.52,
+    "mean_gap_when_worse": 0.01869388801512109
+   },
+   {
+    "m": 50,
+    "B": 100,
+    "trials": 1000,
+    "greedy_strictly_worse": 597,
+    "freq": 0.597,
+    "mean_gap_when_worse": 0.010576533039446405
+   },
+   {
+    "m": 100,
+    "B": 100,
+    "trials": 1000,
+    "greedy_strictly_worse": 621,
+    "freq": 0.621,
+    "mean_gap_when_worse": 0.006664191769405988
+   },
+   {
+    "m": 200,
+    "B": 100,
+    "trials": 1000,
+    "greedy_strictly_worse": 560,
+    "freq": 0.56,
+    "mean_gap_when_worse": 0.004165385016238401
+   }
+  ],
+  "trials": 1000
+ },
+ "exp4": {
+  "slope_insert": 0.9582192399696835,
+  "expiry_ok": true,
+  "ties_ok": true
+ },
+ "exp5": {
+  "crossover_k": 50000,
+  "n_top": 100000,
+  "all_verified": true
+ },
+ "mode": "full"
+}

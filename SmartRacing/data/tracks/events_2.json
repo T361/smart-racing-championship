@@ -1,0 +1,55 @@
+[
+ {
+  "time": 12,
+  "type": "oil",
+  "target": 5
+ },
+ {
+  "time": 25,
+  "type": "shortcut_close",
+  "target": 25
+ },
+ {
+  "time": 33,
+  "type": "speed",
+  "target": 9
+ },
+ {
+  "time": 40,
+  "type": "station_off",
+  "target": 8,
+  "duration": 30
+ },
+ {
+  "time": 55,
+  "type": "block",
+  "target": 22,
+  "duration": 16
+ },
+ {
+  "time": 62,
+  "type": "shortcut_open",
+  "target": 25
+ },
+ {
+  "time": 70,
+  "type": "nitro_spawn",
+  "target": 10
+ },
+ {
+  "time": 85,
+  "type": "oil",
+  "target": 16
+ },
+ {
+  "time": 95,
+  "type": "block",
+  "target": 28,
+  "duration": 10
+ },
+ {
+  "time": 110,
+  "type": "oil",
+  "target": 2
+ }
+]

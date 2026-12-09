@@ -1,0 +1,155 @@
+{
+ "functions": 159,
+ "cases": 1276,
+ "coverage": "97%",
+ "cov_stmts": "2319",
+ "cov_miss": "67",
+ "cov_rows": [
+  [
+   "core/__init__.py",
+   "0",
+   "0",
+   "100%"
+  ],
+  [
+   "core/backtracking.py",
+   "32",
+   "1",
+   "97%"
+  ],
+  [
+   "core/bfs_dfs.py",
+   "205",
+   "3",
+   "99%"
+  ],
+  [
+   "core/costs.py",
+   "49",
+   "2",
+   "96%"
+  ],
+  [
+   "core/counters.py",
+   "19",
+   "2",
+   "89%"
+  ],
+  [
+   "core/events.py",
+   "177",
+   "9",
+   "95%"
+  ],
+  [
+   "core/gen_data.py",
+   "25",
+   "0",
+   "100%"
+  ],
+  [
+   "core/graph.py",
+   "188",
+   "6",
+   "97%"
+  ],
+  [
+   "core/heap.py",
+   "72",
+   "0",
+   "100%"
+  ],
+  [
+   "core/knapsack.py",
+   "102",
+   "1",
+   "99%"
+  ],
+  [
+   "core/mst.py",
+   "39",
+   "0",
+   "100%"
+  ],
+  [
+   "core/planner.py",
+   "100",
+   "4",
+   "96%"
+  ],
+  [
+   "core/race_engine.py",
+   "285",
+   "12",
+   "96%"
+  ],
+  [
+   "core/racers.py",
+   "224",
+   "8",
+   "96%"
+  ],
+  [
+   "core/refuel_dp.py",
+   "62",
+   "0",
+   "100%"
+  ],
+  [
+   "core/rules.py",
+   "35",
+   "0",
+   "100%"
+  ],
+  [
+   "core/scoring.py",
+   "78",
+   "0",
+   "100%"
+  ],
+  [
+   "core/shortest_path.py",
+   "125",
+   "0",
+   "100%"
+  ],
+  [
+   "core/sorting.py",
+   "127",
+   "0",
+   "100%"
+  ],
+  [
+   "core/track_gen.py",
+   "241",
+   "9",
+   "96%"
+  ],
+  [
+   "core/track_io.py",
+   "50",
+   "3",
+   "94%"
+  ],
+  [
+   "core/validator.py",
+   "84",
+   "7",
+   "92%"
+  ]
+ ],
+ "per_file": {
+  "test_bfs_dfs.py": 43,
+  "test_events.py": 19,
+  "test_experiments_quick.py": 1,
+  "test_graph.py": 22,
+  "test_heap_sorting.py": 85,
+  "test_integration_same_code.py": 6,
+  "test_mst_gen.py": 74,
+  "test_race.py": 534,
+  "test_resources.py": 256,
+  "test_routing.py": 199,
+  "test_rules_frozen.py": 2,
+  "test_ui_smoke.py": 35
+ }
+}

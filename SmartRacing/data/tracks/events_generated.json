@@ -1,0 +1,28 @@
+[
+ {
+  "time": 15,
+  "type": "oil",
+  "target": 13
+ },
+ {
+  "time": 24,
+  "type": "speed",
+  "target": 11
+ },
+ {
+  "time": 33,
+  "type": "block",
+  "target": 70,
+  "duration": 15
+ },
+ {
+  "time": 42,
+  "type": "oil",
+  "target": 21
+ },
+ {
+  "time": 51,
+  "type": "speed",
+  "target": 16
+ }
+]

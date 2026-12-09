@@ -1,0 +1,20 @@
+SMART RACING CHAMPIONSHIP - HOW TO RUN
+======================================
+
+ONE LINE (Linux/macOS), from the repo root. Builds the venv, runs all 1276 tests, the smoke test,
+the independent audit checks, then opens the game:
+
+    bash run.sh
+
+Same, without opening a window (servers / no display):   bash run.sh --no-game
+Skip the ~2 min test suite:                               bash run.sh --quick
+
+Clone + run in one line:
+
+    git clone https://github.com/T361/smart-racing-championship.git && cd smart-racing-championship && bash run.sh
+
+Needs: Python 3.10+ and internet once (pip install pygame-ce, matplotlib, numpy, ...).
+Windows: cd SmartRacing  then  run.bat
+Game only (no tests):  cd SmartRacing && bash run.sh
+Controls: see SmartRacing/README.md (P pause, A autopilot/manual, N nitro, Tab route overlay, Esc back).
+Rubric audit: RUBRIC_AUDIT.md

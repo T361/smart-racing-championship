@@ -1,0 +1,23 @@
+SMART RACING CHAMPIONSHIP - HOW TO RUN
+======================================
+
+ONE LINE (Linux / macOS) - paste in a terminal from the folder you unzipped:
+
+    bash run.sh
+
+Or from anywhere (replace the path with where you unzipped it):
+
+    bash /path/to/SmartRacing/run.sh
+
+What it does: creates a private .venv (first run only, needs internet once for pygame-ce),
+installs requirements.txt, and opens the game window on the Main Menu.
+
+Windows:   double-click run.bat   (or type  run.bat  in a terminal)
+
+Needs: Python 3.10+ (tested 3.12) and a display. No display / quick check:  bash run.sh --smoke
+
+No Python / no internet: the prebuilt Linux executable needs neither:
+    ./Executable/SmartRacing/SmartRacing
+
+Controls: P pause, A autopilot/manual, arrows/click choose road, N nitro, Tab route overlay, Esc back (full list in README.md).
+Tests:  .venv/bin/python -m pytest -q

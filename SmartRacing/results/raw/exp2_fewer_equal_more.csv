@@ -1,0 +1,3 @@
+case,fewer,equal,more,note
+400 random graphs,384,16,0,A* expansions vs Dijkstra
+uniform grid (ties),0,1,0,Dijkstra 900 vs A* 900 expanded

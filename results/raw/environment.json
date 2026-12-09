@@ -1,0 +1,18 @@
+{
+ "os": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+ "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+ "ram": "31.0 GiB",
+ "python": "3.12.3",
+ "libraries": {
+  "pygame": "2.5.8",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.1",
+  "reportlab": "5.1.0",
+  "pytest": "9.1.1",
+  "pypdf": "6.18.1"
+ },
+ "build_mode": "interpreted CPython source (not PyInstaller)",
+ "timer": "time.perf_counter_ns",
+ "gc": "gc.disable() during timed region, gc.collect() between runs",
+ "timed_region": "includes allocation of visited/dist arrays and heaps; excludes graph construction, rendering and file I/O"
+}

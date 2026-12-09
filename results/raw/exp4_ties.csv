@@ -1,0 +1,4 @@
+case,events,pop_order_equals_sorted_key_order
+equal timestamps,5000,True
+equal time+priority,5000,True
+all keys identical but seq,5000,True
