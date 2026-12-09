@@ -95,3 +95,21 @@ def test_scene_exception_is_shown_not_raised(app):
     class Boom(MenuScene):
         def draw(self, surf): raise RuntimeError("boom")
     app.goto(Boom(app)); app.frame(0.016, []); assert "boom" in app.error; app.error = None
+
+
+def test_switching_to_autopilot_at_station_prompt_does_not_freeze(app):
+    """Regression: manual -> station prompt -> back to autopilot used to leave the car waiting forever."""
+    sc = RaceScene(app, "circuit_1", "quick", "Balanced"); frame(app, sc)
+    sc.set_manual(True); sc.speed = 4
+    for _ in range(3000):
+        app.frame(0.1, [])
+        if sc.human.state.get("await_station"): break
+        if sc.human.state.get("await_input"):
+            sc.engine.human_choose(sc.human, sc.choices()[0])
+    assert sc.human.state.get("await_station"), "never reached a station in manual mode"
+    sc.set_manual(False)
+    assert not sc.human.state.get("await_station") and not sc.human.state.get("await_input")
+    for _ in range(4000):
+        app.frame(0.1, [])
+        if sc.finished: break
+    assert sc.finished and app.error is None

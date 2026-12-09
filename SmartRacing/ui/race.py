@@ -64,7 +64,9 @@ class RaceScene(BaseScene):
     def set_manual(self, manual):
         h, eng = self.human, self.engine
         h.strategy.manual = manual
-        if not manual and h.state.get("await_input") and not h.state.get("await_station"):
+        if not manual and h.state.get("await_station"):       # switched to autopilot at a station prompt: buy what the autopilot would
+            eng.human_refuel(h, h.strategy.refuel_amount(h, eng))
+        elif not manual and h.state.get("await_input"):
             h.state.pop("await_input", None)
             h.status, h.t_ready, h.route_version = "Ready", eng.time, -1
 
