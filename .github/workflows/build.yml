@@ -1,0 +1,34 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+jobs:
+  test-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: bash run.sh --no-game
+  windows-exe:
+    runs-on: windows-latest
+    defaults: {run: {working-directory: SmartRacing}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r requirements.txt
+      - run: python main.py --smoke
+        env: {SDL_VIDEODRIVER: dummy, SDL_AUDIODRIVER: dummy}
+      - run: pyinstaller --noconfirm --clean --onedir --windowed --name SmartRacing --add-data "data;data" --distpath Executable --workpath build/pyi --specpath build main.py
+      - run: Compress-Archive -Path Executable/SmartRacing -DestinationPath SmartRacing-windows.zip
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with: {name: SmartRacing-windows, path: SmartRacing/SmartRacing-windows.zip}
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: gh release create "${{ github.ref_name }}" SmartRacing-windows.zip --title "Smart Racing Championship ${{ github.ref_name }} (Windows .exe)" --notes "Windows one-dir build: unzip and run SmartRacing/SmartRacing.exe"
+        env: {GH_TOKEN: '${{ github.token }}'}
+permissions:
+  contents: write

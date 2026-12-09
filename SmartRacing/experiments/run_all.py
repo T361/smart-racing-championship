@@ -6,13 +6,13 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # allow `python experiments/run_all.py`
 from experiments import common as K
-from experiments import exp1_bfs_dfs, exp2_paths, exp3_dp_greedy, exp4_events, exp5_sorting
+from experiments import exp1_bfs_dfs, exp2_paths, exp3_dp_greedy, exp4_events, exp5_sorting, exp_space
 
 
 def main(quick=False):
     K.write_env()
     facts = {}
-    for name, mod in (("exp1", exp1_bfs_dfs), ("exp2", exp2_paths), ("exp3", exp3_dp_greedy), ("exp4", exp4_events), ("exp5", exp5_sorting)):
+    for name, mod in (("exp1", exp1_bfs_dfs), ("exp2", exp2_paths), ("exp3", exp3_dp_greedy), ("exp4", exp4_events), ("exp5", exp5_sorting), ("space", exp_space)):
         t0 = time.time()
         facts[name] = mod.run(quick)
         print(f"{name} done in {time.time() - t0:.1f}s", flush=True)

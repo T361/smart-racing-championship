@@ -90,5 +90,9 @@
   "n_top": 100000,
   "all_verified": true
  },
- "mode": "full"
+ "mode": "full",
+ "space": {
+  "space_points": 54,
+  "fit_series": 22
+ }
 }

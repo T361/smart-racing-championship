@@ -28,7 +28,7 @@ Every number in sections 7 and 8 is produced by running the real code: raw measu
 |---|---|
 | Course / section | Design and Analysis of Algorithms, Section B |
 | Group | 24I-3106 Salman Asad, 24I-3166 Bilal Tahir, 24I-3015 Taimoor Shaukat |
-| Source version | git commit 5f35b2b (frozen rules: docs/RULES_FROZEN.md, commit 1d9d539d32) |
+| Source version | git commit c07b07d (frozen rules: docs/RULES_FROZEN.md, commit 1d9d539d32) |
 | Language / libraries | Python 3.12.3; pygame-ce, matplotlib, numpy, reportlab, pypdf, pytest (see ASSETS_AND_ACKNOWLEDGEMENTS.md) |
 | Deadline | 05 December 2026, 11:59 PM |
 
@@ -961,6 +961,61 @@ The suite has **159 test functions that expand to 1276 test cases** through para
 **Limitations.** Comparator calls through Python dictionaries of attributes dominate every number; 1M records were measured only for two input shapes (table above). **Conclusion.** All three sorts agree with the oracle on every input; merge sort is the robust default, heap-based top-k pays off for small k, and the quick-sort episode is a reminder that pivot rules matter.
 
 
+## 8.6 Supplement - measured space and model-fit comparison (extends Experiments 1, 2, 3 and 5)
+
+**Why.** Experiments 1-5 measure time and operation counts; the brief also asks for *space* complexity and for a comparison of the theoretical function with the measured growth. This supplement therefore (a) measures the peak heap memory of each algorithm with <font face='Courier'>tracemalloc</font> (seeded inputs, peak taken over one run, 'own working' memory = peak minus the cost of copying the input list) and (b) fits the measured series of Experiments 1, 2 and 5 against the constant, log n, n, n log n and n<super>2</super> models. A model is scored by the spread (standard deviation) of log(y / f(x)): a perfect model gives 0, because the constant factor is free. With only 4-6 points per series the fit separates orders of magnitude (n versus n<super>2</super>) reliably but n versus n log n only weakly, so the ranking is reported with that caveat.
+
+![Figure 9: Supplement: tracemalloc peak versus problem size (log-log) for graph algorithms, the DP variants and the sorts/heap.](../results/charts/exp_space.png)
+
+*Figure 9: Supplement: tracemalloc peak versus problem size (log-log) for graph algorithms, the DP variants and the sorts/heap.*
+
+**Table 46: Measured peak memory (results/raw/exp_space.csv).**
+
+| Algorithm | Size axis | Smallest size | Largest size | Peak KiB (small -> large) | Own working KiB (large) | Theory |
+|---|---|---|---|---|---|---|
+| BFS | V | 1000 | 32000 | 146 -> 4874 | 4874 | O(V) |
+| DFS | V | 1000 | 32000 | 426 -> 16094 | 16094 | O(V) |
+| Dijkstra | V | 1000 | 32000 | 160 -> 9179 | 9179 | O(V) |
+| A* | V | 1000 | 32000 | 176 -> 9668 | 9668 | O(V) |
+| Knapsack DP table (m=100) | B | 250 | 4000 | 456 -> 13615 | 13615 | O(mB) |
+| Knapsack DP value-only (m=100) | B | 250 | 4000 | 10 -> 156 | 155 | O(B) |
+| Merge sort | n | 5000 | 80000 | 157 -> 2501 | 1876 | O(n) aux |
+| Quick sort | n | 5000 | 80000 | 41 -> 627 | 2 | O(log n) aux |
+| Heap sort | n | 5000 | 80000 | 40 -> 626 | 1 | O(1) aux |
+| Binary heap (n pushes) | n | 5000 | 80000 | 502 -> 9945 | 9945 | O(n) |
+
+**Table 47: Model fits: spread of log(y / f(x)) per model, smaller is better (results/raw/exp_fits.csv).**
+
+| Series | Quantity | Points | Log-log slope | const | log n | n | n log n | n^2 | Best |
+|---|---|---|---|---|---|---|---|---|---|
+| BFS, sparse E~2V | time vs V+E | 6 | 1.161 | 2.385 | 2.147 | 0.378 | 0.229 | 1.728 | n log n |
+| BFS, sparse E~2V | examined edges vs V+E | 6 | 1.001 | 2.049 | 1.808 | 0.002 | 0.241 | 2.046 | n |
+| DFS, sparse E~2V | time vs V+E | 6 | 1.122 | 2.303 | 2.065 | 0.294 | 0.182 | 1.804 | n log n |
+| DFS, sparse E~2V | examined edges vs V+E | 6 | 1.001 | 2.049 | 1.808 | 0.002 | 0.241 | 2.046 | n |
+| Dijkstra | time vs V+E (Balanced) | 6 | 1.015 | 2.137 | 1.875 | 0.285 | 0.357 | 2.074 | n |
+| A* (ratio heuristic) | time vs V+E (Balanced) | 6 | 0.985 | 2.065 | 1.805 | 0.197 | 0.361 | 2.126 | n |
+| Heap | time vs n (random) | 4 | 1.05 | 2.707 | 2.371 | 0.189 | 0.275 | 2.449 | n |
+| Heap | comparisons vs n (random) | 4 | 1.157 | 2.979 | 2.639 | 0.409 | 0.068 | 2.172 | n log n |
+| Merge | time vs n (random) | 4 | 1.062 | 2.739 | 2.404 | 0.225 | 0.271 | 2.419 | n |
+| Merge | comparisons vs n (random) | 4 | 1.151 | 2.964 | 2.624 | 0.394 | 0.052 | 2.186 | n log n |
+| Quick (3-way, ninther) | time vs n (random) | 4 | 1.103 | 2.841 | 2.503 | 0.275 | 0.123 | 2.309 | n log n |
+| Quick (3-way, ninther) | comparisons vs n (random) | 4 | 1.12 | 2.884 | 2.545 | 0.312 | 0.031 | 2.265 | n log n |
+| A* | peak memory vs V | 6 | 0.767 | 1.427 | 1.345 | 1.135 | 1.179 | 1.828 | n |
+| BFS | peak memory vs V | 6 | 1.006 | 1.191 | 1.053 | 0.027 | 0.136 | 1.177 | n |
+| Binary heap (n pushes) | peak memory vs n | 5 | 1.074 | 1.053 | 0.953 | 0.078 | 0.037 | 0.909 | n log n |
+| DFS | peak memory vs V | 6 | 1.037 | 1.228 | 1.09 | 0.073 | 0.114 | 1.142 | n |
+| Dijkstra | peak memory vs V | 6 | 0.884 | 1.289 | 1.181 | 0.765 | 0.803 | 1.521 | n |
+| Heap sort | peak memory vs n | 5 | -0.0 | 0.0 | 0.1 | 0.98 | 1.08 | 1.961 | 1 |
+| Knapsack DP table (m=100) | peak memory vs B | 5 | 1.23 | 1.207 | 1.063 | 0.231 | 0.092 | 0.757 | n log n |
+| Knapsack DP value-only (m=100) | peak memory vs B | 5 | 1.034 | 1.013 | 0.87 | 0.036 | 0.111 | 0.947 | n |
+| Merge sort | peak memory vs n | 5 | 0.998 | 0.978 | 0.879 | 0.002 | 0.102 | 0.982 | n |
+| Quick sort | peak memory vs n | 5 | 0.091 | 0.094 | 0.029 | 0.891 | 0.991 | 1.871 | log n |
+
+**Interpretation (space).** BFS peak memory grows with slope 1.006 and DFS with 1.037 in V - linear, as O(V) predicts (visited/parent/dist maps, queue or stack). The full DP table grows with slope 1.23 in B (O(mB); the slightly super-linear slope is most likely because CPython shares cached small integers below 257 but allocates a new int object for every larger table value); the value-only rolling array grows with slope 1.034 but from a far smaller base - this is the space/time trade-off of section 5.6 made visible: the table is what lets the plan be reconstructed, the rolling array only returns the value. Merge sort's own working memory is linear (slope 0.998: the O(n) buffer), whereas quick sort (0.091) and heap sort (-0.0) are essentially flat beyond the copy of their input - O(log n) and O(1) auxiliary space. Dijkstra and A* show sub-linear measured memory (slopes 0.884 and 0.767) because the search stops at the target and, on these geometric graphs, touches only part of the graph; the worst case remains O(V).
+
+**Interpretation (theory versus measurement).** The counted work of BFS and DFS is exactly linear (slope 1.001, best model *n*), but their wall-clock time is fitted marginally better by n log n (spread 0.229 against 0.378 for n). Since the operation count has no log factor, this is a memory-hierarchy effect (hash tables outgrowing the cache), not an algorithmic one - the reason counters are reported next to times. Dijkstra and A* time are best explained by n (slopes 1.015 / 0.985) rather than n log n over this size range: with E ~ 2V and early termination the log V heap factor is small and not separable from noise at six sizes. Merge, quick and heap sort *comparison counts* are best explained by n log n (spreads 0.052, 0.031, 0.068 versus 0.3-0.4 for n and above 2 for n<super>2</super>), which is the clean confirmation of the Theta(n log n) bound; their *times* are not separated by n versus n log n over a size range of only 800x (four sizes). **Limitations.** tracemalloc counts Python-level allocations only, not interpreter or C-extension memory; four to six sizes per series; the model comparison is descriptive, not a statistical test. **Conclusion.** Space behaviour matches the stated bounds for every algorithm, and where timing is ambiguous the exact operation counts settle which function applies.
+
+
 # 9. Limitations, advanced challenges and future improvements
 
 
@@ -982,124 +1037,124 @@ The suite has **159 test functions that expand to 1276 test cases** through para
 - Challenge 2 - multi-objective planning. The Explorer compares Balanced/Speed/Economy/Safety on the same pair in a table and overlay, with live weight editing (non-negative sliders). The weighted-scalar limits are stated on screen: a single weighted sum cannot find Pareto-optimal routes on non-convex parts of the Pareto front; the normalisation changes the result; units are incommensurable. Circuit 1's zone shows three different routes; raising the time weight flips the custom route (Figure 'multi-objective').
 - Challenge 3 - live championship analytics. The Dashboard top-k panel uses the size-k heap on the standings with adjustable k and shows the full-sort time and comparison counts next to it; 'Live sim n=10,000' updates 10,000 synthetic racers every half second and shows the speed-up of heap top-k over a full merge sort (Experiment 5 explains the effect of k relative to n).
 
-![Figure 9: Track generation pipeline (Challenge 1).](figures/diagram_generation_pipeline.png)
+![Figure 10: Track generation pipeline (Challenge 1).](figures/diagram_generation_pipeline.png)
 
-*Figure 9: Track generation pipeline (Challenge 1).*
+*Figure 10: Track generation pipeline (Challenge 1).*
 
 
 ## 9.3 Screenshots (captured headlessly with pygame image.save)
 
-![Figure 10: Screen 1: Main Menu.](figures/screen1_menu.png)
+![Figure 11: Screen 1: Main Menu.](figures/screen1_menu.png)
 
-*Figure 10: Screen 1: Main Menu.*
+*Figure 11: Screen 1: Main Menu.*
 
-![Figure 11: Screen 1: Instructions.](figures/screen1_instructions.png)
+![Figure 12: Screen 1: Instructions.](figures/screen1_instructions.png)
 
-*Figure 11: Screen 1: Instructions.*
+*Figure 12: Screen 1: Instructions.*
 
-![Figure 12: Screen 1: Settings.](figures/screen1_settings.png)
+![Figure 13: Screen 1: Settings.](figures/screen1_settings.png)
 
-*Figure 12: Screen 1: Settings.*
+*Figure 13: Screen 1: Settings.*
 
-![Figure 13: Screen 2, Track Explorer: BFS reachability (blue rings) and minimum-edge path.](figures/screen2_bfs.png)
+![Figure 14: Screen 2, Track Explorer: BFS reachability (blue rings) and minimum-edge path.](figures/screen2_bfs.png)
 
-*Figure 13: Screen 2, Track Explorer: BFS reachability (blue rings) and minimum-edge path.*
+*Figure 14: Screen 2, Track Explorer: BFS reachability (blue rings) and minimum-edge path.*
 
-![Figure 14: Screen 2: DFS - cycle edges (magenta), dead ends (red rings), bridges (white).](figures/screen2_dfs.png)
+![Figure 15: Screen 2: DFS - cycle edges (magenta), dead ends (red rings), bridges (white).](figures/screen2_dfs.png)
 
-*Figure 14: Screen 2: DFS - cycle edges (magenta), dead ends (red rings), bridges (white).*
+*Figure 15: Screen 2: DFS - cycle edges (magenta), dead ends (red rings), bridges (white).*
 
-![Figure 15: Screen 2: Compare Routes with the exact scalar cost.](figures/screen2_compare.png)
+![Figure 16: Screen 2: Compare Routes with the exact scalar cost.](figures/screen2_compare.png)
 
-*Figure 15: Screen 2: Compare Routes with the exact scalar cost.*
+*Figure 16: Screen 2: Compare Routes with the exact scalar cost.*
 
-![Figure 16: Screen 2: presets choose different routes (Challenge 2 / hard requirement).](figures/screen2_presets_differ.png)
+![Figure 17: Screen 2: presets choose different routes (Challenge 2 / hard requirement).](figures/screen2_presets_differ.png)
 
-*Figure 16: Screen 2: presets choose different routes (Challenge 2 / hard requirement).*
+*Figure 17: Screen 2: presets choose different routes (Challenge 2 / hard requirement).*
 
-![Figure 17: Screen 2: resource recommendation - DP versus greedy, refuel plan, validate_plan.](figures/screen2_resources.png)
+![Figure 18: Screen 2: resource recommendation - DP versus greedy, refuel plan, validate_plan.](figures/screen2_resources.png)
 
-*Figure 17: Screen 2: resource recommendation - DP versus greedy, refuel plan, validate_plan.*
+*Figure 18: Screen 2: resource recommendation - DP versus greedy, refuel plan, validate_plan.*
 
-![Figure 18: Screen 2: a manual closure recalculates the route.](figures/screen2_closure_reroute.png)
+![Figure 19: Screen 2: a manual closure recalculates the route.](figures/screen2_closure_reroute.png)
 
-*Figure 18: Screen 2: a manual closure recalculates the route.*
+*Figure 19: Screen 2: a manual closure recalculates the route.*
 
-![Figure 19: Screen 2: multi-objective panel with editable weights (Challenge 2).](figures/screen2_multiobjective.png)
+![Figure 20: Screen 2: multi-objective panel with editable weights (Challenge 2).](figures/screen2_multiobjective.png)
 
-*Figure 19: Screen 2: multi-objective panel with editable weights (Challenge 2).*
+*Figure 20: Screen 2: multi-objective panel with editable weights (Challenge 2).*
 
-![Figure 20: Screen 2: Generate Track - pipeline stages and rejected candidates (Challenge 1).](figures/screen2_generate_track.png)
+![Figure 21: Screen 2: Generate Track - pipeline stages and rejected candidates (Challenge 1).](figures/screen2_generate_track.png)
 
-*Figure 20: Screen 2: Generate Track - pipeline stages and rejected candidates (Challenge 1).*
+*Figure 21: Screen 2: Generate Track - pipeline stages and rejected candidates (Challenge 1).*
 
-![Figure 21: Circuit 2 analysed with DFS: the bridge edge is highlighted.](figures/screen2_circuit2_bridge.png)
+![Figure 22: Circuit 2 analysed with DFS: the bridge edge is highlighted.](figures/screen2_circuit2_bridge.png)
 
-*Figure 21: Circuit 2 analysed with DFS: the bridge edge is highlighted.*
+*Figure 22: Circuit 2 analysed with DFS: the bridge edge is highlighted.*
 
-![Figure 22: Circuit 3: checkpoint-ordered plan through the one-way city.](figures/screen2_circuit3_plan.png)
+![Figure 23: Circuit 3: checkpoint-ordered plan through the one-way city.](figures/screen2_circuit3_plan.png)
 
-*Figure 22: Circuit 3: checkpoint-ordered plan through the one-way city.*
+*Figure 23: Circuit 3: checkpoint-ordered plan through the one-way city.*
 
-![Figure 23: Screen 3, Racing screen: HUD, standings, upcoming events from the heap, event banners and re-route notices.](figures/screen3_race_events.png)
+![Figure 24: Screen 3, Racing screen: HUD, standings, upcoming events from the heap, event banners and re-route notices.](figures/screen3_race_events.png)
 
-*Figure 23: Screen 3, Racing screen: HUD, standings, upcoming events from the heap, event banners and re-route notices.*
+*Figure 24: Screen 3, Racing screen: HUD, standings, upcoming events from the heap, event banners and re-route notices.*
 
-![Figure 24: Screen 3: camera follow mode.](figures/screen3_race_follow.png)
+![Figure 25: Screen 3: camera follow mode.](figures/screen3_race_follow.png)
 
-*Figure 24: Screen 3: camera follow mode.*
+*Figure 25: Screen 3: camera follow mode.*
 
-![Figure 25: Screen 3: race finished.](figures/screen3_race_finished.png)
+![Figure 26: Screen 3: race finished.](figures/screen3_race_finished.png)
 
-*Figure 25: Screen 3: race finished.*
+*Figure 26: Screen 3: race finished.*
 
-![Figure 26: Screen 5, Championship Dashboard: results, standings (Merge/Quick/Heap agreement), top-k and live n = 10,000 analytics.](figures/screen5_dashboard.png)
+![Figure 27: Screen 5, Championship Dashboard: results, standings (Merge/Quick/Heap agreement), top-k and live n = 10,000 analytics.](figures/screen5_dashboard.png)
 
-*Figure 26: Screen 5, Championship Dashboard: results, standings (Merge/Quick/Heap agreement), top-k and live n = 10,000 analytics.*
+*Figure 27: Screen 5, Championship Dashboard: results, standings (Merge/Quick/Heap agreement), top-k and live n = 10,000 analytics.*
 
-![Figure 27: Screen 4, Algorithm Lab: BFS.](figures/screen4_lab_bfs.png)
+![Figure 28: Screen 4, Algorithm Lab: BFS.](figures/screen4_lab_bfs.png)
 
-*Figure 27: Screen 4, Algorithm Lab: BFS.*
+*Figure 28: Screen 4, Algorithm Lab: BFS.*
 
-![Figure 28: Lab: Dijkstra with heap contents.](figures/screen4_lab_dijkstra.png)
+![Figure 29: Lab: Dijkstra with heap contents.](figures/screen4_lab_dijkstra.png)
 
-*Figure 28: Lab: Dijkstra with heap contents.*
+*Figure 29: Lab: Dijkstra with heap contents.*
 
-![Figure 29: Lab: A*.](figures/screen4_lab_astar.png)
+![Figure 30: Lab: A*.](figures/screen4_lab_astar.png)
 
-*Figure 29: Lab: A*.*
+*Figure 30: Lab: A*.*
 
-![Figure 30: Lab: knapsack DP table filling.](figures/screen4_lab_dp.png)
+![Figure 31: Lab: knapsack DP table filling.](figures/screen4_lab_dp.png)
 
-*Figure 30: Lab: knapsack DP table filling.*
+*Figure 31: Lab: knapsack DP table filling.*
 
-![Figure 31: Lab: greedy knapsack on the A/B/C example (greedy 30 versus DP 48).](figures/screen4_lab_greedy.png)
+![Figure 32: Lab: greedy knapsack on the A/B/C example (greedy 30 versus DP 48).](figures/screen4_lab_greedy.png)
 
-*Figure 31: Lab: greedy knapsack on the A/B/C example (greedy 30 versus DP 48).*
+*Figure 32: Lab: greedy knapsack on the A/B/C example (greedy 30 versus DP 48).*
 
-![Figure 32: Lab: Kruskal accepted (green) and rejected (red) edges.](figures/screen4_lab_kruskal.png)
+![Figure 33: Lab: Kruskal accepted (green) and rejected (red) edges.](figures/screen4_lab_kruskal.png)
 
-*Figure 32: Lab: Kruskal accepted (green) and rejected (red) edges.*
+*Figure 33: Lab: Kruskal accepted (green) and rejected (red) edges.*
 
-![Figure 33: Lab: backtracking placement with pruned candidates.](figures/screen4_lab_backtracking.png)
+![Figure 34: Lab: backtracking placement with pruned candidates.](figures/screen4_lab_backtracking.png)
 
-*Figure 33: Lab: backtracking placement with pruned candidates.*
+*Figure 34: Lab: backtracking placement with pruned candidates.*
 
-![Figure 34: Lab: heap / event queue operations.](figures/screen4_lab_heap.png)
+![Figure 35: Lab: heap / event queue operations.](figures/screen4_lab_heap.png)
 
-*Figure 34: Lab: heap / event queue operations.*
+*Figure 35: Lab: heap / event queue operations.*
 
-![Figure 35: Lab: merge sort.](figures/screen4_lab_merge.png)
+![Figure 36: Lab: merge sort.](figures/screen4_lab_merge.png)
 
-*Figure 35: Lab: merge sort.*
+*Figure 36: Lab: merge sort.*
 
-![Figure 36: Lab: quick sort.](figures/screen4_lab_quick.png)
+![Figure 37: Lab: quick sort.](figures/screen4_lab_quick.png)
 
-*Figure 36: Lab: quick sort.*
+*Figure 37: Lab: quick sort.*
 
-![Figure 37: Lab: top-k with a size-k heap.](figures/screen4_lab_topk.png)
+![Figure 38: Lab: top-k with a size-k heap.](figures/screen4_lab_topk.png)
 
-*Figure 37: Lab: top-k with a size-k heap.*
+*Figure 38: Lab: top-k with a size-k heap.*
 
 
 ## 9.4 Future improvements
@@ -1125,7 +1180,7 @@ The project delivers a playable, deterministic racing game whose twelve mandator
 
 ## 10.2 Libraries and assets (acknowledgements)
 
-**Table 46: Third-party libraries (none implements any of the twelve algorithms).**
+**Table 48: Third-party libraries (none implements any of the twelve algorithms).**
 
 | Library | Use | License |
 |---|---|---|

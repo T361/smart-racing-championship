@@ -670,6 +670,35 @@ R.p(f"<b>Interpretation.</b> On random input merge sort needs {mr['comparisons']
 f"For top-k, the size-k heap beats the full sort while k is small and loses once k is large: at n = 100,000 it is faster up to k = {big[-3]['k']} and slower from k = {facts['exp5']['crossover_k']}, because it performs about n log k comparisons with a larger constant than merge sort, and a k close to n makes log k close to log n.")
 R.p("<b>Limitations.</b> Comparator calls through Python dictionaries of attributes dominate every number; 1M records were measured only for two input shapes (table above). <b>Conclusion.</b> All three sorts agree with the oracle on every input; merge sort is the robust default, heap-based top-k pays off for small k, and the quick-sort episode is a reminder that pivot rules matter.")
 
+# ---------------- Supplement: measured space and model fits
+sp_ = rd("exp_space.csv"); ft_ = rd("exp_fits.csv")
+R.h2("8.6 Supplement - measured space and model-fit comparison (extends Experiments 1, 2, 3 and 5)")
+R.p("<b>Why.</b> Experiments 1-5 measure time and operation counts; the brief also asks for <i>space</i> complexity and for a comparison of the theoretical function with the measured growth. "
+    "This supplement therefore (a) measures the peak heap memory of each algorithm with <font face='Courier'>tracemalloc</font> (seeded inputs, peak taken over one run, 'own working' memory = peak minus the cost of copying the input list) and "
+    "(b) fits the measured series of Experiments 1, 2 and 5 against the constant, log n, n, n log n and n<super>2</super> models. A model is scored by the spread (standard deviation) of log(y / f(x)): a perfect model gives 0, because the constant factor is free. "
+    "With only 4-6 points per series the fit separates orders of magnitude (n versus n<super>2</super>) reliably but n versus n log n only weakly, so the ranking is reported with that caveat.")
+R.fig(os.path.join(CH, "exp_space.png"), "Supplement: tracemalloc peak versus problem size (log-log) for graph algorithms, the DP variants and the sorts/heap.")
+grp = {}
+for r in sp_: grp.setdefault(r["algo"], []).append(r)
+R.table([["Algorithm", "Size axis", "Smallest size", "Largest size", "Peak KiB (small -> large)", "Own working KiB (large)", "Theory"]] +
+        [[a, v[0]["size_label"], v[0]["size"], v[-1]["size"], f"{fl(v[0]['peak_kib'], 0)} -> {fl(v[-1]['peak_kib'], 0)}", fl(v[-1]["own_working_kib"], 0), v[0]["theory"]] for a, v in grp.items()],
+        "Measured peak memory (results/raw/exp_space.csv).", [4.4 * cm, 1.5 * cm, 1.8 * cm, 1.8 * cm, 3.4 * cm, 2.6 * cm, 2.3 * cm])
+R.table([["Series", "Quantity", "Points", "Log-log slope", "const", "log n", "n", "n log n", "n^2", "Best"]] +
+        [[r["series"], r["quantity"], r["points"], r["loglog_slope"], r["spread_const"], r["spread_logn"], r["spread_n"], r["spread_nlogn"], r["spread_n2"], r["best_model"]] for r in ft_],
+        "Model fits: spread of log(y / f(x)) per model, smaller is better (results/raw/exp_fits.csv).", [3.0 * cm, 3.4 * cm, 1.0 * cm, 1.4 * cm, 1.1 * cm, 1.1 * cm, 1.1 * cm, 1.3 * cm, 1.1 * cm, 1.6 * cm], font=6.6)
+fx = {(r["series"], r["quantity"]): r for r in ft_}
+def _g(a, b): return fx[(a, b)]
+R.p(f"<b>Interpretation (space).</b> BFS peak memory grows with slope {_g('BFS', 'peak memory vs V')['loglog_slope']} and DFS with {_g('DFS', 'peak memory vs V')['loglog_slope']} in V - linear, as O(V) predicts (visited/parent/dist maps, queue or stack). "
+    f"The full DP table grows with slope {_g('Knapsack DP table (m=100)', 'peak memory vs B')['loglog_slope']} in B (O(mB); the slightly super-linear slope is most likely because CPython shares cached small integers below 257 but allocates a new int object for every larger table value); the value-only rolling array grows with slope {_g('Knapsack DP value-only (m=100)', 'peak memory vs B')['loglog_slope']} but from a far smaller base - this is the space/time trade-off of section 5.6 made visible: the table is what lets the plan be reconstructed, the rolling array only returns the value. "
+    f"Merge sort's own working memory is linear (slope {_g('Merge sort', 'peak memory vs n')['loglog_slope']}: the O(n) buffer), whereas quick sort ({_g('Quick sort', 'peak memory vs n')['loglog_slope']}) and heap sort ({_g('Heap sort', 'peak memory vs n')['loglog_slope']}) are essentially flat beyond the copy of their input - O(log n) and O(1) auxiliary space. "
+    f"Dijkstra and A* show sub-linear measured memory (slopes {_g('Dijkstra', 'peak memory vs V')['loglog_slope']} and {_g('A*', 'peak memory vs V')['loglog_slope']}) because the search stops at the target and, on these geometric graphs, touches only part of the graph; the worst case remains O(V).")
+R.p(f"<b>Interpretation (theory versus measurement).</b> The counted work of BFS and DFS is exactly linear (slope {_g('BFS, sparse E~2V', 'examined edges vs V+E')['loglog_slope']}, best model <i>{_g('BFS, sparse E~2V', 'examined edges vs V+E')['best_model']}</i>), but their wall-clock time is fitted marginally better by n log n "
+    f"(spread {_g('BFS, sparse E~2V', 'time vs V+E')['spread_nlogn']} against {_g('BFS, sparse E~2V', 'time vs V+E')['spread_n']} for n). Since the operation count has no log factor, this is a memory-hierarchy effect (hash tables outgrowing the cache), not an algorithmic one - the reason counters are reported next to times. "
+    f"Dijkstra and A* time are best explained by n (slopes {_g('Dijkstra', 'time vs V+E (Balanced)')['loglog_slope']} / {_g('A* (ratio heuristic)', 'time vs V+E (Balanced)')['loglog_slope']}) rather than n log n over this size range: with E ~ 2V and early termination the log V heap factor is small and not separable from noise at six sizes. "
+    f"Merge, quick and heap sort <i>comparison counts</i> are best explained by n log n (spreads {_g('Merge', 'comparisons vs n (random)')['spread_nlogn']}, {_g('Quick (3-way, ninther)', 'comparisons vs n (random)')['spread_nlogn']}, {_g('Heap', 'comparisons vs n (random)')['spread_nlogn']} versus 0.3-0.4 for n and above 2 for n<super>2</super>), which is the clean confirmation of the Theta(n log n) bound; their <i>times</i> are not separated by n versus n log n over a size range of only 800x (four sizes). "
+    "<b>Limitations.</b> tracemalloc counts Python-level allocations only, not interpreter or C-extension memory; four to six sizes per series; the model comparison is descriptive, not a statistical test. <b>Conclusion.</b> Space behaviour matches the stated bounds for every algorithm, and where timing is ambiguous the exact operation counts settle which function applies.")
+
+
 # =====================================================================================================
 # 9. Limitations, challenges, screenshots, future work
 # =====================================================================================================

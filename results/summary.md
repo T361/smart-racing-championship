@@ -342,3 +342,89 @@ Environment: Linux-7.0.0-42-generic-x86_64-with-glibc2.39; CPU 13th Gen Intel(R)
 | 100000 | 10000 | 429.568 | 912347 | 294.575 | 637.114 | 1536240 |
 | 100000 | 50000 | 1359.449 | 2506110 | 953.867 | 637.114 | 1536240 |
 | 100000 | 99999 | 1785.430 | 3059920 | 1682.108 | 637.114 | 1536240 |
+
+## Supplement - measured space (tracemalloc peak)
+
+| algo | size_label | size | peak_kib | own_working_kib | theory |
+|---|---|---|---|---|---|
+| BFS | V | 1000 | 145.6 | 145.6 | O(V) |
+| DFS | V | 1000 | 425.7 | 425.7 | O(V) |
+| Dijkstra | V | 1000 | 160.2 | 160.2 | O(V) |
+| A* | V | 1000 | 176.0 | 176.0 | O(V) |
+| BFS | V | 2000 | 288.5 | 288.5 | O(V) |
+| DFS | V | 2000 | 887.7 | 887.7 | O(V) |
+| Dijkstra | V | 2000 | 455.9 | 455.9 | O(V) |
+| A* | V | 2000 | 332.8 | 332.8 | O(V) |
+| BFS | V | 4000 | 570.1 | 570.1 | O(V) |
+| DFS | V | 4000 | 1636.3 | 1636.3 | O(V) |
+| Dijkstra | V | 4000 | 465.6 | 465.6 | O(V) |
+| A* | V | 4000 | 369.6 | 369.6 | O(V) |
+| BFS | V | 8000 | 1130.0 | 1130.0 | O(V) |
+| DFS | V | 8000 | 3857.6 | 3857.6 | O(V) |
+| Dijkstra | V | 8000 | 1612.8 | 1612.8 | O(V) |
+| A* | V | 8000 | 1111.6 | 1111.6 | O(V) |
+| BFS | V | 16000 | 2250.0 | 2250.0 | O(V) |
+| DFS | V | 16000 | 6840.1 | 6840.1 | O(V) |
+| Dijkstra | V | 16000 | 450.0 | 450.0 | O(V) |
+| A* | V | 16000 | 143.7 | 143.7 | O(V) |
+| BFS | V | 32000 | 4874.0 | 4874.0 | O(V) |
+| DFS | V | 32000 | 16093.8 | 16093.8 | O(V) |
+| Dijkstra | V | 32000 | 9179.4 | 9179.4 | O(V) |
+| A* | V | 32000 | 9667.5 | 9667.5 | O(V) |
+| Knapsack DP table (m=100) | B | 250 | 455.7 | 454.9 | O(mB) |
+| Knapsack DP value-only (m=100) | B | 250 | 9.7 | 8.8 | O(B) |
+| Knapsack DP table (m=100) | B | 500 | 1140.4 | 1139.6 | O(mB) |
+| Knapsack DP value-only (m=100) | B | 500 | 19.5 | 18.6 | O(B) |
+| Knapsack DP table (m=100) | B | 1000 | 2813.8 | 2812.9 | O(mB) |
+| Knapsack DP value-only (m=100) | B | 1000 | 39.0 | 38.1 | O(B) |
+| Knapsack DP table (m=100) | B | 2000 | 6412.3 | 6411.4 | O(mB) |
+| Knapsack DP value-only (m=100) | B | 2000 | 78.0 | 77.2 | O(B) |
+| Knapsack DP table (m=100) | B | 4000 | 13615.4 | 13614.6 | O(mB) |
+| Knapsack DP value-only (m=100) | B | 4000 | 156.2 | 155.3 | O(B) |
+| Merge sort | n | 5000 | 157.2 | 118.0 | O(n) aux |
+| Quick sort | n | 5000 | 40.6 | 1.5 | O(log n) aux |
+| Heap sort | n | 5000 | 39.8 | 0.7 | O(1) aux |
+| Binary heap (n pushes) | n | 5000 | 501.7 | 501.7 | O(n) |
+| Merge sort | n | 10000 | 313.3 | 235.1 | O(n) aux |
+| Quick sort | n | 10000 | 79.9 | 1.7 | O(log n) aux |
+| Heap sort | n | 10000 | 78.8 | 0.7 | O(1) aux |
+| Binary heap (n pushes) | n | 10000 | 1129.9 | 1129.9 | O(n) |
+| Merge sort | n | 20000 | 625.8 | 469.5 | O(n) aux |
+| Quick sort | n | 20000 | 158.1 | 1.8 | O(log n) aux |
+| Heap sort | n | 20000 | 157.0 | 0.7 | O(1) aux |
+| Binary heap (n pushes) | n | 20000 | 2387.5 | 2387.5 | O(n) |
+| Merge sort | n | 40000 | 1250.8 | 938.3 | O(n) aux |
+| Quick sort | n | 40000 | 314.4 | 1.8 | O(log n) aux |
+| Heap sort | n | 40000 | 313.2 | 0.7 | O(1) aux |
+| Binary heap (n pushes) | n | 40000 | 4905.1 | 4905.1 | O(n) |
+| Merge sort | n | 80000 | 2500.8 | 1875.8 | O(n) aux |
+| Quick sort | n | 80000 | 627.1 | 2.0 | O(log n) aux |
+| Heap sort | n | 80000 | 625.7 | 0.7 | O(1) aux |
+| Binary heap (n pushes) | n | 80000 | 9945.1 | 9945.1 | O(n) |
+
+## Supplement - model fits (spread of log(y/f(x)); smaller = better fit)
+
+| series | quantity | points | loglog_slope | spread_const | spread_logn | spread_n | spread_nlogn | spread_n2 | best_model |
+|---|---|---|---|---|---|---|---|---|---|
+| BFS, sparse E~2V | time vs V+E | 6 | 1.161 | 2.385 | 2.147 | 0.378 | 0.229 | 1.728 | n log n |
+| BFS, sparse E~2V | examined edges vs V+E | 6 | 1.001 | 2.049 | 1.808 | 0.002 | 0.241 | 2.046 | n |
+| DFS, sparse E~2V | time vs V+E | 6 | 1.122 | 2.303 | 2.065 | 0.294 | 0.182 | 1.804 | n log n |
+| DFS, sparse E~2V | examined edges vs V+E | 6 | 1.001 | 2.049 | 1.808 | 0.002 | 0.241 | 2.046 | n |
+| Dijkstra | time vs V+E (Balanced) | 6 | 1.015 | 2.137 | 1.875 | 0.285 | 0.357 | 2.074 | n |
+| A* (ratio heuristic) | time vs V+E (Balanced) | 6 | 0.985 | 2.065 | 1.805 | 0.197 | 0.361 | 2.126 | n |
+| Heap | time vs n (random) | 4 | 1.05 | 2.707 | 2.371 | 0.189 | 0.275 | 2.449 | n |
+| Heap | comparisons vs n (random) | 4 | 1.157 | 2.979 | 2.639 | 0.409 | 0.068 | 2.172 | n log n |
+| Merge | time vs n (random) | 4 | 1.062 | 2.739 | 2.404 | 0.225 | 0.271 | 2.419 | n |
+| Merge | comparisons vs n (random) | 4 | 1.151 | 2.964 | 2.624 | 0.394 | 0.052 | 2.186 | n log n |
+| Quick (3-way, ninther) | time vs n (random) | 4 | 1.103 | 2.841 | 2.503 | 0.275 | 0.123 | 2.309 | n log n |
+| Quick (3-way, ninther) | comparisons vs n (random) | 4 | 1.12 | 2.884 | 2.545 | 0.312 | 0.031 | 2.265 | n log n |
+| A* | peak memory vs V | 6 | 0.767 | 1.427 | 1.345 | 1.135 | 1.179 | 1.828 | n |
+| BFS | peak memory vs V | 6 | 1.006 | 1.191 | 1.053 | 0.027 | 0.136 | 1.177 | n |
+| Binary heap (n pushes) | peak memory vs n | 5 | 1.074 | 1.053 | 0.953 | 0.078 | 0.037 | 0.909 | n log n |
+| DFS | peak memory vs V | 6 | 1.037 | 1.228 | 1.09 | 0.073 | 0.114 | 1.142 | n |
+| Dijkstra | peak memory vs V | 6 | 0.884 | 1.289 | 1.181 | 0.765 | 0.803 | 1.521 | n |
+| Heap sort | peak memory vs n | 5 | -0.0 | 0.0 | 0.1 | 0.98 | 1.08 | 1.961 | 1 |
+| Knapsack DP table (m=100) | peak memory vs B | 5 | 1.23 | 1.207 | 1.063 | 0.231 | 0.092 | 0.757 | n log n |
+| Knapsack DP value-only (m=100) | peak memory vs B | 5 | 1.034 | 1.013 | 0.87 | 0.036 | 0.111 | 0.947 | n |
+| Merge sort | peak memory vs n | 5 | 0.998 | 0.978 | 0.879 | 0.002 | 0.102 | 0.982 | n |
+| Quick sort | peak memory vs n | 5 | 0.091 | 0.094 | 0.029 | 0.891 | 0.991 | 1.871 | log n |

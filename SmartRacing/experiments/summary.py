@@ -34,5 +34,7 @@ def write():
     tab("Experiment 4 - lazy cancellation", "exp4_lazy_cancellation.csv", ["events", "cancel_ratio", "stored_after_cancel", "live", "dead_entries_held_in_memory", "drain_ms"], {"drain_ms": n3})
     tab("Experiment 5 - sorting", "exp5_sorting.csv", ["n", "input", "algo", "comparisons", "swaps", "mean_ms", "median_ms"], {"mean_ms": n3, "median_ms": n3})
     tab("Experiment 5 - top-k", "exp5_topk.csv", ["n", "k", "topk_heap_ms", "topk_heap_cmp", "heapify_extract_ms", "full_merge_sort_ms", "full_merge_cmp"], {"topk_heap_ms": n3, "heapify_extract_ms": n3, "full_merge_sort_ms": n3})
+    tab("Supplement - measured space (tracemalloc peak)", "exp_space.csv", ["algo", "size_label", "size", "peak_kib", "own_working_kib", "theory"])
+    tab("Supplement - model fits (spread of log(y/f(x)); smaller = better fit)", "exp_fits.csv", ["series", "quantity", "points", "loglog_slope", "spread_const", "spread_logn", "spread_n", "spread_nlogn", "spread_n2", "best_model"])
     with open(os.path.join(os.path.dirname(K.RAW), "summary.md"), "w") as f:
         f.write("\n".join(lines))
